@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday Letter</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+}
+
+/* 🌸 FLOWER LAYER (NOW VISIBLE) */
+#flower-bg {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 3; /* FIXED: above background */
+}
+
+/* SCENE 1 */
+.scene1 {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: url('stars.jpg') no-repeat center center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    transition: opacity 1s ease;
+    z-index: 10;
+}
+
+.scene1.hide {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* ENVELOPE */
+.envelope {
+    width: 320px;
+    height: 200px;
+    background: #ff6f91;
+    border-radius: 10px;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.envelope:hover {
+    transform: scale(1.05);
+}
+
+.flap {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #ff8fab;
+    clip-path: polygon(0 0, 50% 60%, 100% 0);
+}
+
+/* BUTTON */
+.button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background: white;
+    border: none;
+    border-radius: 20px;
+    color: #ff4d6d;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.button:hover {
+    background: #ff4d6d;
+    color: white;
+}
+
+/* SCENE 2 */
+.scene2 {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: url('stars.jpg') no-repeat center center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 1.2s ease;
+    z-index: 5;
+}
+
+.scene2.show {
+    opacity: 1;
+}
+
+/* DARK OVERLAY */
+.scene2::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.35);
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
+
+/* LETTER */
+.letter {
+    width: 320px;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    position: relative;
+    z-index: 10;
+}
+
+.letter h2 {
+    margin-top: 0;
+    color: #ff4d6d;
+}
+
+.typing {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #333;
+    white-space: pre-line;
+}
+
+/* 💖 HEARTS (TOP PARTICLES) */
+.heart {
+    position: absolute;
+    font-size: 20px;
+    animation: floatUp 4s linear infinite;
+    opacity: 0.8;
+    z-index: 6;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(100vh) scale(0.5);
+        opacity: 0;
+    }
+    50% { opacity: 1; }
+    100% {
+        transform: translateY(-10vh) scale(1.2);
+        opacity: 0;
+    }
+}
+
+/* 🌸 FLOWERS (VISIBLE NOW) */
+.flower {
+    position: absolute;
+    font-size: 30px;
+    animation: floatFlower 8s linear infinite;
+    opacity: 1;
+}
+
+@keyframes floatFlower {
+    0% {
+        transform: translateY(100vh) rotate(0deg) scale(0.7);
+        opacity: 0;
+    }
+    30% { opacity: 1; }
+    100% {
+        transform: translateY(-10vh) rotate(360deg) scale(1.3);
+        opacity: 0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 🌸 FLOWERS -->
+<div id="flower-bg"></div>
+
+<!-- SCENE 1 -->
+<div class="scene1" id="scene1">
+    <div class="envelope" onclick="openLetter()">
+        <div class="flap"></div>
+    </div>
+
+    <button class="button" onclick="openLetter()">
+        Open the Envelope 💌
+    </button>
+</div>
+
+<!-- SCENE 2 -->
+<div class="scene2" id="scene2">
+    <div class="letter">
+        <h2>Happy Birthday Eyam 🎉</h2>
+        <p class="typing" id="typingText"></p>
+    </div>
+</div>
+
+<script>
+const message = `Wishing you a wonderful day filled with genuine happiness, good health, and meaningful moments with the people who matter most to you. May this new year of your life bring you growth, clarity, and success in everything you work for.
+
+Take time today to celebrate how far you’ve come and to appreciate the small wins that shaped you. New opportunities and better days are ahead, keep going and trust your journey.
+
+I also have a small gift for you just a little something to celebrate your special day. I hope you’ll like it. (Kung magpakita ka sakon yana HAHAHAHAHA)
+
+Enjoy your special day.`;
+
+let opened = false;
+
+function openLetter() {
+    if (opened) return;
+    opened = true;
+
+    document.getElementById('scene1').classList.add('hide');
+
+    setTimeout(() => {
+        document.getElementById('scene2').classList.add('show');
+        startTyping();
+        startHearts();
+        startFlowers();
+    }, 600);
+}
+
+/* 💖 HEARTS */
+function startHearts() {
+    setInterval(() => {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.innerHTML = '💖';
+        heart.style.left = Math.random() * 100 + 'vw';
+
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 4000);
+    }, 500);
+}
+
+/* 🌸 FLOWERS */
+function startFlowers() {
+    const flowers = ['🌸','🌼','🌷','💐'];
+
+    setInterval(() => {
+        const flower = document.createElement('div');
+        flower.className = 'flower';
+        flower.innerHTML = flowers[Math.floor(Math.random() * flowers.length)];
+        flower.style.left = Math.random() * 100 + 'vw';
+
+        document.getElementById('flower-bg').appendChild(flower);
+        setTimeout(() => flower.remove(), 8000);
+    }, 600);
+}
+
+/* ✍️ TYPING */
+function startTyping() {
+    const el = document.getElementById('typingText');
+    let i = 0;
+
+    function type() {
+        if (i < message.length) {
+            el.textContent += message.charAt(i);
+            i++;
+            setTimeout(type, 30);
+        }
+    }
+
+    type();
+}
+</script>
+
+</body>
+</html>
